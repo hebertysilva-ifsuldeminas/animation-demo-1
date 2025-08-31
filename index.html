@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation Lab | Exemplos de Animações CSS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@300;400;700&family=Source+Code+Pro:wght@400;700&family=Tangerine:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="cabecalho">
+        <h1>Animation Lab</h1>
+        <nav>
+            <a href="#simples">Simples</a>
+            <a href="#keyframes">Keyframes</a>
+            <a href="#complexas">Complexas</a>
+            <a href="#criativas">Criativas</a>
+            <a href="#magia-pura">Magia Pura</a>
+            <a href="#tematicas">Temáticas</a>
+            <a href="#iconicas">Icônicas</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="simples">
+            <h2>1. Animações Simples com <code>transition</code></h2>
+            <p>Animações que suavizam a mudança de um estado para outro, geralmente com interação do usuário (como passar o mouse).</p>
+
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <button class="btn-hover-color">Passe o mouse</button>
+                </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;button class="btn-hover-color"&gt;Passe o mouse&lt;/button&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.btn-hover-color {
+  background-color: #3498db;
+  transition: background-color 0.4s ease;
+}
+.btn-hover-color:hover {
+  background-color: #9b59b6;
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <div class="card-hover-lift">Passe o mouse</div>
+                </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;div class="card-hover-lift"&gt;Passe o mouse&lt;/div&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.card-hover-lift {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, 
+              box-shadow 0.3s ease;
+}
+.card-hover-lift:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="keyframes">
+            <h2>2. Animações com <code>@keyframes</code></h2>
+            <p>Animações com múltiplos estágios que podem rodar continuamente, sem necessidade de interação.</p>
+            
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <div class="pulse-effect"></div>
+                </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;div class="pulse-effect"&gt;&lt;/div&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.pulse-effect {
+  animation: pulse 2s infinite ease-in-out;
+}
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <div class="loading-spinner"></div>
+                </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;div class="loading-spinner"&gt;&lt;/div&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.loading-spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="complexas">
+            <h2>3. Animações Complexas</h2>
+            <p>Técnicas avançadas que combinam CSS com SVG ou são ativadas por eventos como o scroll da página.</p>
+
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <svg class="svg-drawing" viewBox="0 0 100 100">
+                        <path d="M 10,50 A 40,40 0,0,1 90,50 A 40,40 0,0,1 10,50" fill="none" stroke="#fff" stroke-width="4"/>
+                    </svg>
+                </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;svg class="svg-drawing" viewBox="0 0 100 100"&gt;
+  &lt;path d="..." /&gt;
+&lt;/svg&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.svg-drawing path {
+  stroke-dasharray: 252;
+  stroke-dashoffset: 252;
+  animation: draw 2s linear forwards;
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <div class="scroll-animation-box fade-in">
+                        Role a página para me ver
+                    </div>
+                </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;div class="fade-in"&gt;...&lt;/div&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, 
+              transform 0.6s ease-out;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* JS é necessário para adicionar a classe 'visible' */</code></pre>
+                </div>
+            </div>
+
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">Frente</div>
+                            <div class="flip-card-back">Costas</div>
+                        </div>
+                    </div>
+                </div>
+                 <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;div class="flip-card"&gt;
+  &lt;div class="flip-card-inner"&gt;
+    &lt;div class="flip-card-front"&gt;Frente&lt;/div&gt;
+    &lt;div class="flip-card-back"&gt;Costas&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.flip-card { perspective: 1000px; }
+.flip-card-inner { 
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front, .flip-card-back {
+  backface-visibility: hidden;
+}
+.flip-card-back {
+  transform: rotateY(180deg);
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="criativas">
+            <h2>4. Animações Criativas e Divertidas</h2>
+            <p>Efeitos visuais que demonstram a criatividade e o poder de propriedades CSS menos comuns.</p>
+
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <h3 class="texto-animado-gradiente">Olá, Mundo!</h3>
+                </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;h3 class="texto-animado-gradiente"&gt;...&lt;/h3&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.texto-animado-gradiente {
+  background: linear-gradient(90deg, #ffcc00, #ff5f6d, #833ab4);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: color-fill 4s infinite linear;
+}
+@keyframes color-fill {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <h3 class="glitch-text">GLITCH</h3>
+                </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;h3 class="glitch-text"&gt;GLITCH&lt;/h3&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.glitch-text::before,
+.glitch-text::after {
+  content: "GLITCH";
+  position: absolute;
+  /* ... */
+}
+/* ... resto das regras ... */</code></pre>
+                </div>
+            </div>
+            
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <button class="wavy-button">Onda</button>
+                </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;button class="wavy-button"&gt;Onda&lt;/button&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.wavy-button::before {
+  content: '';
+  position: absolute;
+  animation: wave 2.5s infinite linear;
+  /* ... */
+}
+@keyframes wave {
+  from { left: -100%; }
+  to { left: 100%; }
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="magia-pura">
+            <h2>5. Magia Pura com CSS</h2>
+            <p>A prova de que com criatividade e as propriedades certas, CSS por si só pode criar efeitos alucinantes.</p>
+
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <div class="cube-container">
+                        <div class="cube">
+                            <div class="face face-front">1</div>
+                            <div class="face face-back">2</div>
+                            <div class="face face-right">3</div>
+                            <div class="face face-left">4</div>
+                            <div class="face face-top">5</div>
+                            <div class="face face-bottom">6</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;div class="cube-container"&gt;
+  &lt;div class="cube"&gt;
+    &lt;div class="face face-front"&gt;1&lt;/div&gt;
+    &lt;!-- ... outras 5 faces ... --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.cube-container { perspective: 800px; }
+.cube { 
+  transform-style: preserve-3d; 
+  animation: spin-cube 10s infinite linear;
+}
+.face {
+  position: absolute;
+  /* ... */
+}
+.face-front { transform: rotateY(0deg) translateZ(50px); }
+/* ... transforms para as outras 5 faces ... */
+@keyframes spin-cube {
+  from { transform: rotateX(0deg) rotateY(0deg); }
+  to { transform: rotateX(360deg) rotateY(360deg); }
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <p class="typing-text">Olá, sou uma animação de texto CSS!</p>
+                </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;p class="typing-text"&gt;...&lt;/p&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.typing-text {
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typing 3s steps(30, end) forwards,
+             blink .75s step-end infinite;
+}
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+@keyframes blink {
+  from, to { border-color: transparent }
+  50% { border-color: white; }
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <button class="ripple-css-btn">Clique em mim!</button>
+                </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;button class="ripple-css-btn"&gt;...&lt;/button&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.ripple-css-btn {
+  position: relative;
+  overflow: hidden;
+}
+.ripple-css-btn::before {
+  content: '';
+  position: absolute;
+  transform: translate(-50%,-50%) scale(0);
+}
+.ripple-css-btn:active::before {
+  transform: translate(-50%,-50%) scale(25);
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="tematicas">
+            <h2>6. Animações Temáticas (Filmes & Séries)</h2>
+            <p>Recriando efeitos icônicos da cultura pop para praticar técnicas de animação de forma divertida.</p>
+
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <svg class="deathly-hallows" viewBox="0 0 100 100">
+                        <path class="dh-triangle" d="M 50,10 L 90,80 L 10,80 Z" />
+                        <circle class="dh-circle" cx="50" cy="60" r="20" />
+                        <line class="dh-line" x1="50" y1="10" x2="50" y2="80" />
+                    </svg>
+                </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;svg class="deathly-hallows" ...&gt;
+  &lt;path class="dh-triangle" ... /&gt;
+  &lt;circle class="dh-circle" ... /&gt;
+  &lt;line class="dh-line" ... /&gt;
+&lt;/svg&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.deathly-hallows path,
+.deathly-hallows circle,
+.deathly-hallows line {
+  fill: none;
+  stroke: #ffcc00;
+  stroke-dasharray: 250;
+  stroke-dashoffset: 250;
+  animation: draw-symbol 4s ease-in-out forwards;
+}
+.dh-circle { animation-delay: 1s; }
+.dh-line { animation-delay: 2s; }
+
+@keyframes draw-symbol {
+  to { stroke-dashoffset: 0; }
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <div class="tardis">
+                        <div class="tardis-roof"></div>
+                        <div class="tardis-light"></div>
+                    </div>
+                </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;div class="tardis"&gt;
+  &lt;div class="tardis-roof"&gt;&lt;/div&gt;
+  &lt;div class="tardis-light"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.tardis {
+  animation: dematerialize 3s infinite linear;
+}
+@keyframes dematerialize {
+  0% { transform: rotate(0deg) scale(1); opacity: 1; }
+  50% { transform: rotate(360deg) scale(1.2); opacity: 0.5; }
+  100% { transform: rotate(720deg) scale(0); opacity: 0; }
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="iconicas">
+            <h2>7. Animações Icônicas (Mais Temáticas)</h2>
+            <p>Mergulhando ainda mais fundo na cultura pop com efeitos que capturam a essência de universos amados.</p>
+
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <div class="lightsaber-v2">
+                        <div class="hilt-v2"></div>
+                        <div class="blade-v2"></div>
+                    </div>
+                </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;div class="lightsaber-v2"&gt;
+  &lt;div class="hilt-v2"&gt;&lt;/div&gt;
+  &lt;div class="blade-v2"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.lightsaber-v2 { position: relative; }
+.blade-v2 {
+  transform-origin: bottom;
+  transform: scaleY(0);
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.lightsaber-v2:hover .blade-v2 {
+  transform: scaleY(1);
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <div class="spiderverse-card" data-text="MILES">MILES</div>
+                </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;div class="spiderverse-card" data-text="MILES"&gt;
+  MILES
+&lt;/div&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.spiderverse-card {
+  color: transparent;
+}
+.spiderverse-card::before, .spiderverse-card::after {
+  content: attr(data-text);
+  position: absolute;
+}
+.spiderverse-card::before {
+  color: #FF1B1B;
+  animation: glitch-v2-1 2.5s infinite linear alternate;
+}
+.spiderverse-card::after {
+  color: #00A3FF;
+  animation: glitch-v2-2 2.5s infinite linear alternate;
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <div class="pacman"></div>
+                </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;div class="pacman"&gt;&lt;/div&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.pacman {
+  border-right: 50px solid transparent;
+  border-top: 50px solid #FFD700;
+  border-left: 50px solid #FFD700;
+  border-bottom: 50px solid #FFD700;
+  animation: chomp 0.5s infinite;
+}
+@keyframes chomp {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(45deg); }
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="exemplo-container">
+                <div class="demo-area">
+                    <svg class="one-ring-svg" viewBox="0 0 200 200">
+                        <defs>
+                            <path id="caminho-do-anel" d="M 100, 100 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0"></path>
+                        </defs>
+                        <circle class="ring-band" cx="100" cy="100" r="75"></circle>
+                        <text class="inscription-svg">
+                            <textPath href="#caminho-do-anel">
+                                Ash nazg durbatulûk, ash nazg gimbatul, ash nazg thrakatulûk agh burzum-ishi krimpatul.
+                            </textPath>
+                        </text>
+                    </svg>
+                </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;svg class="one-ring-svg" ...&gt;
+  &lt;defs&gt;
+    &lt;path id="caminho-do-anel" ...&gt;&lt;/path&gt;
+  &lt;/defs&gt;
+  &lt;circle class="ring-band" ...&gt;&lt;/circle&gt;
+  &lt;text class="inscription-svg"&gt;
+    &lt;textPath href="#caminho-do-anel"&gt;...&lt;/textPath&gt;
+  &lt;/text&gt;
+&lt;/svg&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.inscription-svg {
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+}
+.one-ring-svg:hover .inscription-svg {
+  opacity: 1;
+}
+.inscription-svg textPath {
+  animation: deslizar-texto 20s linear infinite;
+}
+@keyframes deslizar-texto {
+  from { startOffset: '100%'; }
+  to { startOffset: '0%'; }
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="exemplo-container full-width-demo">
+                <div class="demo-area matrix-demo">
+                    </div>
+                <div class="code-area">
+                    <h4>HTML</h4>
+                    <pre><code>&lt;div class="matrix-demo"&gt;&lt;/div&gt;</code></pre>
+                    <h4>CSS</h4>
+                    <pre><code>.matrix-demo span {
+  position: absolute;
+  animation: fall 10s infinite linear;
+}
+@keyframes fall {
+  /* ... */
+}
+/* JS é usado para gerar os spans
+   e delays aleatórios. */</code></pre>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Animation Lab - Criado para fins educacionais.</p>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
